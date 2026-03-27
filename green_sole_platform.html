@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Sole | Africa's Premier Digital Farming Intelligence Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #050d08;
+  --bg2:     #091410;
+  --bg3:     #0f1e14;
+  --panel:   #122018;
+  --border:  #1c3024;
+  --lime:    #6effa3;
+  --gold:    #ffc043;
+  --sky:     #7eb8ff;
+  --coral:   #ff7b7b;
+  --text:    #cde5d3;
+  --dim:     #6a9478;
+  --faint:   #2d4a35;
+  --mono:    'JetBrains Mono', monospace;
+  --body:    'Plus Jakarta Sans', sans-serif;
+  --serif:   'Fraunces', serif;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+/* ── TEXTURE ── */
+body::before {
+  content:'';
+  position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 10% 5%,  rgba(110,255,163,.055) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 90% 90%, rgba(255,192,67,.04)  0%, transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='40' cy='40' r='.8' fill='%231c3024'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;
+}
+
+/* ── SCROLL PROGRESS ── */
+#prog {position:fixed;top:0;left:0;height:2px;background:var(--lime);z-index:999;transition:width .1s}
+
+/* ── NAV ── */
+nav {
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;height:64px;
+  background:rgba(5,13,8,.88);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+}
+
+.nav-brand {
+  font-family: var(--serif);
+  font-size:20px;font-weight:700;
+  color:#fff;text-decoration:none;
+  display:flex;align-items:center;gap:10px;
+}
+
+.nav-dot {
+  width:8px;height:8px;border-radius:50%;
+  background:var(--lime);
+  box-shadow:0 0 10px var(--lime);
+  animation:pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.6;transform:scale(.8)}
+}
+
+.nav-tagline {
+  font-family:var(--mono);font-size:10px;
+  color:var(--dim);letter-spacing:.12em;
+  border:1px solid var(--faint);
+  padding:3px 10px;border-radius:4px;
+}
+
+.nav-links {
+  display:flex;gap:4px;list-style:none;
+}
+
+.nav-links a {
+  font-size:12px;color:var(--dim);text-decoration:none;
+  padding:5px 12px;border-radius:5px;
+  transition:all .2s;letter-spacing:.03em;
+}
+
+.nav-links a:hover{color:var(--lime);background:rgba(110,255,163,.07)}
+
+/* ── HERO ── */
+.hero {
+  position:relative;z-index:1;
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:120px 40px 80px;
+}
+
+.hero-stamp {
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:11px;
+  color:var(--lime);letter-spacing:.18em;text-transform:uppercase;
+  margin-bottom:28px;
+}
+
+.hero-stamp::before,.hero-stamp::after{
+  content:'';display:block;width:32px;height:1px;
+  background:var(--lime);opacity:.4;
+}
+
+.hero-h1 {
+  font-family:var(--serif);
+  font-size:clamp(42px,7vw,84px);
+  font-weight:800;
+  line-height:1.0;
+  letter-spacing:-.03em;
+  margin-bottom:10px;
+  color:#fff;
+}
+
+.hero-h1 em {
+  font-style:italic;font-weight:300;
+  color:var(--lime);
+}
+
+.hero-sub2 {
+  font-family:var(--serif);
+  font-size:clamp(16px,2vw,22px);
+  font-weight:300;
+  color:var(--dim);
+  margin-bottom:40px;
+  font-style:italic;
+  letter-spacing:.01em;
+}
+
+.hero-desc {
+  font-size:16px;color:var(--dim);
+  max-width:580px;margin:0 auto 48px;
+  font-weight:300;line-height:1.8;
+}
+
+.hero-cta-row {
+  display:flex;gap:14px;flex-wrap:wrap;justify-content:center;
+  margin-bottom:64px;
+}
+
+.btn-primary {
+  font-family:var(--mono);font-size:12px;letter-spacing:.08em;
+  padding:13px 28px;border-radius:7px;
+  background:var(--lime);color:#050d08;
+  border:none;cursor:pointer;font-weight:600;
+  transition:all .2s;text-decoration:none;display:inline-block;
+}
+
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(110,255,163,.25)}
+
+.btn-ghost {
+  font-family:var(--mono);font-size:12px;letter-spacing:.08em;
+  padding:13px 28px;border-radius:7px;
+  background:transparent;color:var(--lime);
+  border:1px solid rgba(110,255,163,.35);cursor:pointer;
+  transition:all .2s;text-decoration:none;display:inline-block;
+}
+
+.btn-ghost:hover{background:rgba(110,255,163,.07)}
+
+/* ── STAT ROW ── */
+.stat-row {
+  display:flex;gap:0;
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+  background:var(--panel);
+}
+
+.stat {
+  flex:1;padding:20px 28px;
+  border-right:1px solid var(--border);
+  text-align:center;
+}
+
+.stat:last-child{border-right:none}
+.stat-n{font-family:var(--serif);font-size:32px;font-weight:700;color:#fff;letter-spacing:-.02em}
+.stat-l{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.12em;margin-top:4px}
+
+/* ── SECTION BASE ── */
+section{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:80px 40px}
+
+.s-header{margin-bottom:48px}
+.s-eyebrow {
+  font-family:var(--mono);font-size:10px;
+  color:var(--lime);letter-spacing:.2em;text-transform:uppercase;
+  margin-bottom:12px;display:flex;align-items:center;gap:10px;
+}
+
+.s-eyebrow::after{content:'';flex:0 0 40px;height:1px;background:var(--lime);opacity:.35}
+
+.s-title{
+  font-family:var(--serif);font-weight:700;
+  font-size:clamp(24px,3.5vw,36px);
+  letter-spacing:-.025em;color:#fff;
+  line-height:1.15;
+}
+
+.s-title em{font-style:italic;color:var(--gold);font-weight:300}
+
+.s-desc{margin-top:14px;color:var(--dim);font-size:15px;max-width:620px;font-weight:300}
+
+.divider{height:1px;background:linear-gradient(90deg,var(--border),transparent);margin:0 40px}
+
+/* ── WHO WE SERVE ── */
+.segments {
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+  margin-top:16px;
+}
+
+.seg-card {
+  border:1px solid var(--border);border-radius:14px;
+  padding:28px;background:var(--panel);
+  position:relative;overflow:hidden;
+  cursor:pointer;
+  transition:transform .25s,border-color .25s;
+}
+
+.seg-card::before {
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:3px;
+  border-radius:14px 14px 0 0;
+}
+
+.seg-card.enterprise::before{background:var(--sky)}
+.seg-card.government::before{background:var(--gold)}
+.seg-card.smallholder::before{background:var(--lime)}
+
+.seg-card:hover{transform:translateY(-4px)}
+.seg-card.enterprise:hover{border-color:rgba(126,184,255,.3)}
+.seg-card.government:hover{border-color:rgba(255,192,67,.3)}
+.seg-card.smallholder:hover{border-color:rgba(110,255,163,.3)}
+
+.seg-icon{font-size:28px;margin-bottom:14px}
+.seg-title{font-family:var(--serif);font-size:18px;font-weight:700;color:#fff;margin-bottom:8px}
+.seg-who{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--dim);margin-bottom:14px}
+.seg-desc{font-size:13px;color:var(--dim);font-weight:300;line-height:1.7}
+
+.seg-features{margin-top:18px;display:flex;flex-direction:column;gap:6px}
+.seg-feature{
+  display:flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:11px;color:var(--dim);
+}
+
+.seg-feature::before{
+  content:'';width:5px;height:5px;border-radius:50%;flex-shrink:0;
+}
+
+.seg-card.enterprise .seg-feature::before{background:var(--sky)}
+.seg-card.government .seg-feature::before{background:var(--gold)}
+.seg-card.smallholder .seg-feature::before{background:var(--lime)}
+
+/* ── PROBLEM BLOCK ── */
+.prob-meta {
+  display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;
+}
+
+.tag {
+  font-family:var(--mono);font-size:10px;
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:4px 12px;border-radius:100px;border:1px solid;
+}
+
+.tag-algo {color:var(--sky);border-color:rgba(126,184,255,.3);background:rgba(126,184,255,.06)}
+.tag-cfa  {color:var(--gold);border-color:rgba(255,192,67,.3);background:rgba(255,192,67,.06)}
+.tag-hard {color:var(--coral);border-color:rgba(255,123,123,.3);background:rgba(255,123,123,.06)}
+.tag-med  {color:var(--gold);border-color:rgba(255,192,67,.3);background:rgba(255,192,67,.06)}
+.tag-easy {color:var(--lime);border-color:rgba(110,255,163,.3);background:rgba(110,255,163,.06)}
+
+/* ── CARDS ── */
+.card {
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:12px;padding:28px;margin-bottom:20px;
+  transition:border-color .25s;
+}
+
+.card:hover{border-color:rgba(110,255,163,.2)}
+.card-label{font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:var(--faint);text-transform:uppercase;margin-bottom:12px}
+
+/* ── DATA TABLE ── */
+.data-table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:13px;margin:20px 0}
+.data-table th{
+  padding:10px 16px;background:var(--bg3);
+  color:var(--dim);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  text-align:left;border-bottom:1px solid var(--border);
+}
+
+.data-table td{padding:11px 16px;border-bottom:1px solid rgba(28,48,36,.6);transition:background .15s}
+.data-table tr:hover td{background:rgba(110,255,163,.03)}
+.data-table .hl td{background:rgba(110,255,163,.07)!important;font-weight:600}
+.data-table .neg{color:var(--coral)}
+.data-table .pos{color:var(--text)}
+.data-table .acc{color:var(--lime);font-weight:600}
+.data-table .gold{color:var(--gold)}
+.data-table .sky{color:var(--sky)}
+.data-table .dim{color:var(--dim)}
+
+/* ── FORMULA DISPLAY ── */
+.eq-block {
+  background:var(--bg3);border:1px solid var(--border);
+  border-left:3px solid var(--gold);
+  border-radius:0 8px 8px 0;
+  padding:16px 20px;margin:16px 0;
+  font-family:var(--mono);font-size:13px;
+  color:var(--gold);line-height:2;overflow-x:auto;
+}
+
+.eq-block .lbl{
+  display:block;font-size:10px;color:var(--dim);
+  letter-spacing:.12em;text-transform:uppercase;
+  margin-bottom:6px;
+}
+
+.eq-block .eq{color:#fff}
+.eq-block .result{color:var(--lime);font-weight:700}
+.eq-block .sub{color:var(--dim);font-size:11px}
+
+/* ── WORKING STEPS ── */
+.step-list{counter-reset:steps;display:flex;flex-direction:column;gap:14px;margin:20px 0}
+
+.step {
+  display:flex;gap:16px;align-items:flex-start;
+  padding:16px 20px;
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:8px;
+  counter-increment:steps;
+}
+
+.step::before {
+  content:counter(steps);
+  font-family:var(--mono);font-size:11px;font-weight:600;
+  width:24px;height:24px;border-radius:50%;
+  background:rgba(110,255,163,.12);border:1px solid rgba(110,255,163,.3);
+  color:var(--lime);display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:2px;
+}
+
+.step-content{font-size:14px;color:var(--dim);line-height:1.7}
+.step-content strong{color:#fff}
+.step-content .val{color:var(--lime);font-family:var(--mono);font-size:13px}
+.step-content .formula{color:var(--gold);font-family:var(--mono);font-size:12px;display:block;margin:4px 0}
+
+/* ── COMPARISON GRID ── */
+.combo-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:12px;margin:20px 0;
+}
+
+.combo-card{
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:8px;padding:14px 16px;
+  font-family:var(--mono);font-size:12px;
+  transition:all .2s;
+}
+
+.combo-card.optimal{
+  border-color:rgba(110,255,163,.4);
+  background:rgba(110,255,163,.06);
+}
+
+.combo-card.invalid{opacity:.4}
+.combo-card .combo-name{color:#fff;font-weight:600;margin-bottom:6px}
+.combo-card .combo-row{display:flex;justify-content:space-between;color:var(--dim);font-size:11px;margin-bottom:2px}
+.combo-card .combo-profit{color:var(--lime);font-size:15px;font-weight:700;margin-top:8px}
+.combo-card.invalid .combo-profit{color:var(--coral)}
+.combo-tag{font-size:9px;letter-spacing:.1em;padding:2px 8px;border-radius:100px;display:inline-block;margin-top:4px}
+.combo-tag.ok{background:rgba(110,255,163,.1);color:var(--lime);border:1px solid rgba(110,255,163,.3)}
+.combo-tag.no{background:rgba(255,123,123,.1);color:var(--coral);border:1px solid rgba(255,123,123,.3)}
+
+/* ── YIELD CHART ── */
+.yield-chart{
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:12px;padding:24px;margin:20px 0;
+}
+
+.chart-title{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.15em;text-transform:uppercase;margin-bottom:20px}
+
+.yield-track{
+  position:relative;height:180px;
+  display:flex;align-items:flex-end;gap:14px;
+}
+
+.yield-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%}
+.yield-bar-space{flex:1;display:flex;align-items:flex-end;width:100%}
+
+.yield-bar{
+  width:100%;border-radius:4px 4px 0 0;
+  position:relative;cursor:pointer;
+  animation:bar-rise .7s ease-out both;
+  transform-origin:bottom;
+}
+
+@keyframes bar-rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+
+.yield-bar .yb-tip{
+  display:none;position:absolute;bottom:105%;left:50%;
+  transform:translateX(-50%);
+  background:var(--bg);border:1px solid var(--lime);
+  border-radius:6px;padding:5px 10px;
+  font-family:var(--mono);font-size:11px;color:var(--lime);
+  white-space:nowrap;z-index:10;
+}
+
+.yield-bar:hover .yb-tip{display:block}
+.yield-bar:hover{opacity:.85}
+
+.yield-val{font-family:var(--mono);font-size:10px;font-weight:600}
+.yield-lbl{font-family:var(--mono);font-size:9px;color:var(--dim)}
+
+.ma-line{
+  position:absolute;top:0;left:0;right:0;bottom:0;
+  pointer-events:none;
+}
+
+/* ── CODE ── */
+.code-wrap{
+  background:#040d07;border:1px solid var(--border);
+  border-radius:10px;overflow:hidden;margin:20px 0;
+}
+
+.code-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 16px;background:var(--bg3);
+  border-bottom:1px solid var(--border);
+}
+
+.code-dots{display:flex;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%}
+.dot-r{background:#ff5f56}.dot-y{background:#ffbd2e}.dot-g{background:#27c93f}
+.code-lang{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.1em}
+
+.copy-btn{
+  font-family:var(--mono);font-size:10px;color:var(--dim);
+  background:none;border:1px solid var(--border);
+  padding:3px 10px;border-radius:4px;cursor:pointer;
+  transition:all .2s;letter-spacing:.05em;
+}
+
+.copy-btn:hover{color:var(--lime);border-color:var(--lime)}
+
+pre{
+  padding:20px;font-family:var(--mono);font-size:13px;
+  line-height:1.9;color:#a8d8b4;overflow-x:auto;tab-size:2;
+}
+
+.kw{color:#7dd3fc}.fn{color:#86efac}.str{color:#fde68a}
+.num{color:#f9a8d4}.cm{color:#3a6045;font-style:italic}
+.var{color:#c4b5fd}.op{color:#94a3b8}
+
+/* ── ACCORDION ── */
+.acc{border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:12px}
+
+.acc-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 20px;cursor:pointer;
+  background:var(--panel);transition:background .2s;user-select:none;
+}
+
+.acc-head:hover{background:var(--bg3)}
+
+.acc-ttl{
+  font-family:var(--serif);font-weight:600;font-size:15px;
+  display:flex;align-items:center;gap:12px;color:#fff;
+}
+
+.acc-ico{
+  width:26px;height:26px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;flex-shrink:0;
+}
+
+.acc-arr{font-size:16px;color:var(--faint);transition:transform .3s}
+.acc.open .acc-arr{transform:rotate(180deg)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.acc.open .acc-body{max-height:3000px;border-top:1px solid var(--border)}
+.acc-content{padding:24px}
+
+/* ── BREAK-EVEN VISUAL ── */
+.be-meter{
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:12px;padding:28px;margin:24px 0;
+}
+
+.be-zones{
+  display:flex;height:40px;border-radius:8px;overflow:hidden;margin:16px 0;
+}
+
+.be-zone-loss{background:rgba(255,123,123,.2);flex:6000;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;color:var(--coral)}
+.be-zone-break{background:rgba(255,192,67,.3);width:4px}
+.be-zone-profit{background:rgba(110,255,163,.15);flex:2000;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;color:var(--lime)}
+
+/* ── WACC DONUT ── */
+.wacc-visual{
+  display:flex;align-items:center;gap:40px;
+  flex-wrap:wrap;margin:24px 0;
+}
+
+.donut-wrap{position:relative;width:160px;height:160px;flex-shrink:0}
+
+.donut-wrap svg{width:100%;height:100%}
+
+.donut-center{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  font-family:var(--mono);text-align:center;
+}
+
+.donut-val{font-size:22px;font-weight:700;color:#fff}
+.donut-lbl{font-size:9px;color:var(--dim);letter-spacing:.1em}
+
+.wacc-breakdown{flex:1;display:flex;flex-direction:column;gap:14px}
+
+.wacc-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 16px;background:var(--panel);border:1px solid var(--border);
+  border-radius:8px;font-family:var(--mono);font-size:12px;
+}
+
+.wacc-row .wlbl{color:var(--dim)}
+.wacc-row .wval{font-weight:600}
+.wacc-total{
+  background:rgba(110,255,163,.08);border:1px solid rgba(110,255,163,.25);
+}
+
+/* ── PAYBACK TIMELINE ── */
+.payback-timeline{
+  position:relative;margin:28px 0;
+  padding-left:60px;
+}
+
+.pb-track{
+  position:absolute;left:28px;top:16px;bottom:16px;
+  width:2px;background:var(--border);
+}
+
+.pb-fill{
+  position:absolute;top:0;left:0;width:100%;
+  background:linear-gradient(180deg,var(--coral),var(--gold),var(--lime));
+  transition:height 1s ease-out;
+}
+
+.pb-year{
+  position:relative;margin-bottom:16px;
+  display:flex;align-items:center;gap:16px;
+}
+
+.pb-dot{
+  position:absolute;left:-44px;
+  width:12px;height:12px;border-radius:50%;
+  background:var(--bg);border:2px solid;
+  flex-shrink:0;transition:all .3s;
+}
+
+.pb-content{
+  flex:1;background:var(--panel);border:1px solid var(--border);
+  border-radius:8px;padding:12px 16px;
+  font-family:var(--mono);font-size:12px;
+  display:flex;justify-content:space-between;align-items:center;
+  transition:border-color .2s;
+}
+
+.pb-content:hover{border-color:rgba(110,255,163,.25)}
+.pb-yr{color:var(--dim);font-size:11px}
+.pb-cf{font-weight:600}
+.pb-cum{font-size:11px}
+
+/* ── PI GAUGE ── */
+.pi-gauge{
+  display:flex;align-items:center;gap:24px;
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:12px;padding:24px;margin:20px 0;flex-wrap:wrap;
+}
+
+.pi-number{
+  font-family:var(--serif);font-size:56px;font-weight:700;
+  color:var(--lime);letter-spacing:-.03em;flex-shrink:0;
+  line-height:1;
+}
+
+.pi-info{flex:1;min-width:200px}
+.pi-rule{font-family:var(--mono);font-size:12px;padding:8px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between}
+.pi-rule:last-child{border-bottom:none}
+
+/* ── INTERACTIVE CALCULATOR ── */
+.calc-wrap{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:14px;padding:32px;
+}
+
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.field{display:flex;flex-direction:column;gap:6px}
+
+.field label{
+  font-family:var(--mono);font-size:10px;
+  color:var(--dim);letter-spacing:.1em;text-transform:uppercase;
+}
+
+.field input{
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:6px;padding:10px 14px;
+  font-family:var(--mono);font-size:13px;color:var(--text);
+  outline:none;transition:border-color .2s;
+}
+
+.field input:focus{border-color:var(--lime)}
+
+.calc-btn{
+  width:100%;padding:14px;
+  background:rgba(110,255,163,.1);
+  border:1px solid rgba(110,255,163,.35);
+  border-radius:8px;color:var(--lime);
+  font-family:var(--mono);font-weight:600;font-size:13px;
+  letter-spacing:.08em;cursor:pointer;transition:all .2s;
+}
+
+.calc-btn:hover{background:rgba(110,255,163,.18);transform:translateY(-1px)}
+
+.calc-result{
+  margin-top:24px;display:none;
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:10px;overflow:hidden;
+}
+
+.calc-result.show{display:block}
+.cr-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 18px;border-bottom:1px solid rgba(28,48,36,.5);
+  font-family:var(--mono);font-size:13px;
+}
+
+.cr-row:last-child{border-bottom:none}
+.cr-lbl{color:var(--dim);font-size:11px}
+.cr-big{font-size:22px;font-weight:700}
+
+/* ── QUIZ ── */
+.quiz-set{display:flex;flex-direction:column;gap:20px}
+
+.q-card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:12px;overflow:hidden;
+}
+
+.q-head{
+  padding:20px 24px;
+  border-bottom:1px solid var(--border);
+  background:var(--bg3);
+}
+
+.q-num{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.12em;margin-bottom:8px}
+.q-text{font-size:15px;color:#fff;line-height:1.6;font-weight:500}
+.q-formula{
+  font-family:var(--mono);font-size:12px;color:var(--gold);
+  background:rgba(255,192,67,.06);border:1px solid rgba(255,192,67,.2);
+  border-radius:5px;padding:8px 12px;margin-top:10px;
+  display:inline-block;
+}
+
+.q-opts{padding:16px 20px;display:flex;flex-direction:column;gap:8px}
+
+.q-opt{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:11px 16px;border:1px solid var(--border);
+  border-radius:8px;cursor:pointer;transition:all .2s;
+  font-size:14px;user-select:none;
+}
+
+.q-opt:hover{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.02)}
+.q-opt.correct{border-color:var(--lime);background:rgba(110,255,163,.07);color:var(--lime)}
+.q-opt.wrong{border-color:var(--coral);background:rgba(255,123,123,.07);color:var(--coral)}
+
+.opt-k{
+  width:22px;height:22px;border-radius:5px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:10px;font-weight:600;
+  background:var(--bg3);border:1px solid var(--border);
+  flex-shrink:0;margin-top:1px;
+}
+
+.q-fb{
+  margin:0 20px 16px;padding:11px 15px;border-radius:7px;
+  font-size:13px;display:none;line-height:1.6;
+}
+
+.q-fb.show{display:block}
+.q-fb.right{background:rgba(110,255,163,.07);color:var(--lime);border:1px solid rgba(110,255,163,.2)}
+.q-fb.wrong{background:rgba(255,123,123,.07);color:var(--coral);border:1px solid rgba(255,123,123,.2)}
+
+/* ── SCORE PANEL ── */
+.score-panel{
+  display:none;margin-top:24px;
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:12px;padding:28px;text-align:center;
+}
+
+.score-panel.show{display:block}
+.score-big{font-family:var(--serif);font-size:56px;font-weight:700;color:var(--lime)}
+.score-msg{font-size:15px;color:var(--dim);margin-top:8px}
+
+/* ── GITHUB CTA ── */
+.github-cta{
+  background:linear-gradient(135deg,rgba(110,255,163,.06),rgba(126,184,255,.04));
+  border:1px solid rgba(110,255,163,.2);
+  border-radius:16px;padding:48px 40px;text-align:center;
+  margin:40px 0;
+}
+
+.github-cta h3{
+  font-family:var(--serif);font-size:28px;font-weight:700;
+  color:#fff;margin-bottom:12px;
+}
+
+.github-cta p{color:var(--dim);font-size:15px;margin-bottom:28px;font-weight:300}
+
+.cmd-block{
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:8px;padding:14px 20px;
+  font-family:var(--mono);font-size:13px;color:var(--lime);
+  text-align:left;margin:10px auto;max-width:500px;
+  position:relative;
+}
+
+.cmd-block::before{content:'$ ';color:var(--faint)}
+
+/* ── FOOTER ── */
+footer{
+  position:relative;z-index:1;
+  border-top:1px solid var(--border);
+  padding:40px;text-align:center;
+}
+
+footer .f-brand{font-family:var(--serif);font-size:22px;font-weight:700;color:#fff;margin-bottom:8px}
+footer .f-tag{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.1em}
+footer .f-author{margin-top:20px;font-size:13px;color:var(--faint)}
+
+/* ── SCROLLSPY ── */
+.spy{
+  position:fixed;right:20px;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:8px;z-index:90;
+}
+
+.spy-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--faint);cursor:pointer;
+  transition:all .25s;border:none;
+}
+
+.spy-dot.on{background:var(--lime);box-shadow:0 0 8px var(--lime);transform:scale(1.5)}
+
+@media(max-width:700px){
+  nav{padding:0 20px}
+  .nav-links,.spy,.nav-tagline{display:none}
+  section{padding:60px 20px}
+  .segments{grid-template-columns:1fr}
+  .calc-grid{grid-template-columns:1fr}
+  .wacc-visual{flex-direction:column}
+  .combo-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div id="prog"></div>
+
+<!-- ═══════════════════════ NAV ═══════════════════════ -->
+<nav>
+  <a class="nav-brand" href="#hero">
+    <div class="nav-dot"></div>
+    Green Sole
+  </a>
+  <span class="nav-tagline">EDITION II · ALGO + CFA</span>
+  <ul class="nav-links">
+    <li><a href="#serve">Who We Serve</a></li>
+    <li><a href="#knapsack">Knapsack</a></li>
+    <li><a href="#sliding">Sliding Window</a></li>
+    <li><a href="#breakeven">Break-even</a></li>
+    <li><a href="#wacc">WACC</a></li>
+    <li><a href="#payback">Payback / PI</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+  </ul>
+</nav>
+
+<div class="spy" id="spy">
+  <button class="spy-dot on" data-sec="hero"></button>
+  <button class="spy-dot" data-sec="serve"></button>
+  <button class="spy-dot" data-sec="knapsack"></button>
+  <button class="spy-dot" data-sec="sliding"></button>
+  <button class="spy-dot" data-sec="breakeven"></button>
+  <button class="spy-dot" data-sec="wacc"></button>
+  <button class="spy-dot" data-sec="payback"></button>
+  <button class="spy-dot" data-sec="quiz"></button>
+</div>
+
+<!-- ═══════════════════════ HERO ═══════════════════════ -->
+<div class="hero" id="hero">
+  <div class="hero-stamp">Africa's Premier AgTech Intelligence Platform</div>
+  <h1 class="hero-h1">
+    Farm Smarter.<br>
+    <em>Grow Further.</em>
+  </h1>
+  <p class="hero-sub2">Powered by algorithms. Grounded in financial rigour.</p>
+  <p class="hero-desc">Green Sole translates world-class computer science and CFA-grade financial modelling into actionable intelligence — for every farmer, from Del Monte to your corner plot.</p>
+  <div class="hero-cta-row">
+    <a class="btn-primary" href="#serve">Explore the Platform</a>
+    <a class="btn-ghost" href="#knapsack">Study Edition II</a>
+  </div>
+  <div class="stat-row">
+    <div class="stat"><div class="stat-n">3</div><div class="stat-l">Farmer Segments</div></div>
+    <div class="stat"><div class="stat-n">2</div><div class="stat-l">LeetCode Problems</div></div>
+    <div class="stat"><div class="stat-n">3</div><div class="stat-l">CFA Topics</div></div>
+    <div class="stat"><div class="stat-n">8</div><div class="stat-l">Revision Questions</div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════ WHO WE SERVE ═══════════════════════ -->
+<section id="serve">
+  <div class="s-header">
+    <div class="s-eyebrow">Platform Reach</div>
+    <h2 class="s-title">Built for <em>every</em> farmer in Africa</h2>
+    <p class="s-desc">Green Sole scales intelligently — the same core AI adapts its outputs to match the complexity, data, and resources of each user type.</p>
+  </div>
+
+  <div class="segments">
+
+    <div class="seg-card enterprise">
+      <div class="seg-icon">🏭</div>
+      <div class="seg-title">Enterprise Scale</div>
+      <div class="seg-who">DEL MONTE · KAKUZI · EXPORT FARMS</div>
+      <div class="seg-desc">Multi-farm portfolio analytics, satellite-linked yield monitoring, and WACC-driven capital allocation across hundreds of hectares and supply chains.</div>
+      <div class="seg-features">
+        <div class="seg-feature">Multi-commodity portfolio optimisation</div>
+        <div class="seg-feature">Supply chain route modelling (Dijkstra)</div>
+        <div class="seg-feature">Real-time satellite yield tracking</div>
+        <div class="seg-feature">WACC &amp; IRR capital project analysis</div>
+        <div class="seg-feature">Commodity price hedging signals</div>
+      </div>
+    </div>
+
+    <div class="seg-card government">
+      <div class="seg-icon">🏛️</div>
+      <div class="seg-title">Government &amp; Ministry</div>
+      <div class="seg-who">MINISTRY OF AGRICULTURE · COUNTY GOVT · ADB</div>
+      <div class="seg-desc">National food security modelling, regional subsidy allocation optimisation, and policy impact simulation — turning data into legislative decisions.</div>
+      <div class="seg-features">
+        <div class="seg-feature">National crop yield trend analysis</div>
+        <div class="seg-feature">Budget allocation optimisation (Knapsack)</div>
+        <div class="seg-feature">Food security probability models</div>
+        <div class="seg-feature">Subsidy distribution routing</div>
+        <div class="seg-feature">Climate scenario financial modelling</div>
+      </div>
+    </div>
+
+    <div class="seg-card smallholder">
+      <div class="seg-icon">🌱</div>
+      <div class="seg-title">Small-Scale Farmer</div>
+      <div class="seg-who">PRIVATE FARMER · COOPERATIVE MEMBER · YOUTH AGRI</div>
+      <div class="seg-desc">Simple, accessible intelligence — which crops to plant, when to sell, and how to calculate profit — delivered in plain language on any device, even via SMS.</div>
+      <div class="seg-features">
+        <div class="seg-feature">Crop selection on limited land &amp; capital</div>
+        <div class="seg-feature">Break-even &amp; profit calculator</div>
+        <div class="seg-feature">Seasonal price &amp; weather alerts</div>
+        <div class="seg-feature">Microfinance loan viability check</div>
+        <div class="seg-feature">SMS &amp; USSD interface support</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════ KNAPSACK ═══════════════════════ -->
+<section id="knapsack">
+  <div class="s-header">
+    <div class="s-eyebrow">LeetCode · Problem 1 of 2</div>
+    <h2 class="s-title">0/1 Knapsack — <em>Crop Portfolio Selection</em></h2>
+    <p class="s-desc">Given limited land and capital, which combination of crops maximises total profit? This is the classic NP-hard 0/1 Knapsack problem — every farmer solves it intuitively, Green Sole solves it optimally.</p>
+  </div>
+
+  <div class="prob-meta">
+    <span class="tag tag-algo">Dynamic Programming</span>
+    <span class="tag tag-hard">Hard</span>
+    <span class="tag tag-algo">Time: O(n × W)</span>
+    <span class="tag tag-algo">Space: O(n × W)</span>
+  </div>
+
+  <!-- Setup -->
+  <div class="card">
+    <div class="card-label">Problem Setup — Farmer has 50 acres &amp; KES 150,000</div>
+    <table class="data-table">
+      <thead>
+        <tr><th>Crop</th><th>Acres Required</th><th>Capital (KES)</th><th>Expected Profit (KES)</th><th>Profit/Acre</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="acc">A · Maize</td><td>20</td><td>50,000</td><td class="gold">60,000</td><td class="dim">3,000/ac</td></tr>
+        <tr><td class="acc">B · Tomatoes</td><td>15</td><td>70,000</td><td class="gold">90,000</td><td class="dim">6,000/ac</td></tr>
+        <tr><td class="acc">C · Beans</td><td>30</td><td>40,000</td><td class="gold">50,000</td><td class="dim">1,667/ac</td></tr>
+        <tr><td class="acc">D · Wheat</td><td>25</td><td>60,000</td><td class="gold">75,000</td><td class="dim">3,000/ac</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Mathematical Formulation -->
+  <div class="eq-block">
+    <span class="lbl">Mathematical Formulation</span>
+    <span class="eq">Maximise:  Σ pᵢ · xᵢ   for i ∈ {A, B, C, D}</span><br>
+    <span class="sub">Subject to: Σ aᵢ · xᵢ ≤ 50 acres   (land constraint)</span><br>
+    <span class="sub">            Σ cᵢ · xᵢ ≤ 150,000 KES (capital constraint)</span><br>
+    <span class="sub">            xᵢ ∈ {0, 1}             (each crop: plant or don't)</span>
+  </div>
+
+  <!-- Step by step workings -->
+  <h3 style="font-family:var(--serif);font-size:18px;color:#fff;margin:28px 0 16px;font-weight:600">Manual Enumeration — All Feasible Combinations</h3>
+
+  <div class="combo-grid">
+    <div class="combo-card">
+      <div class="combo-name">A only (Maize)</div>
+      <div class="combo-row"><span>Acres</span><span>20 ✓</span></div>
+      <div class="combo-row"><span>Capital</span><span>50k ✓</span></div>
+      <div class="combo-profit">KES 60,000</div>
+    </div>
+    <div class="combo-card">
+      <div class="combo-name">B only (Tomatoes)</div>
+      <div class="combo-row"><span>Acres</span><span>15 ✓</span></div>
+      <div class="combo-row"><span>Capital</span><span>70k ✓</span></div>
+      <div class="combo-profit">KES 90,000</div>
+    </div>
+    <div class="combo-card">
+      <div class="combo-name">C only (Beans)</div>
+      <div class="combo-row"><span>Acres</span><span>30 ✓</span></div>
+      <div class="combo-row"><span>Capital</span><span>40k ✓</span></div>
+      <div class="combo-profit">KES 50,000</div>
+    </div>
+    <div class="combo-card">
+      <div class="combo-name">D only (Wheat)</div>
+      <div class="combo-row"><span>Acres</span><span>25 ✓</span></div>
+      <div class="combo-row"><span>Capital</span><span>60k ✓</span></div>
+      <div class="combo-profit">KES 75,000</div>
+    </div>
+    <div class="combo-card">
+      <div class="combo-name">A + B</div>
+      <div class="combo-row"><span>Acres</span><span>35 ✓</span></div>
+      <div class="combo-row"><span>Capital</span><span>120k ✓</span></div>
+      <div class="combo-profit">KES 150,000</div>
+    </div>
+    <div class="combo-card">
+      <div class="combo-name">A + C</div>
+      <div class="combo-row"><span>Acres</span><span>50 ✓</span></div>
+      <div class="combo-row"><span>Capital</span><span>90k ✓</span></div>
+      <div class="combo-profit">KES 110,000</div>
+    </div>
+    <div class="combo-card">
+      <div class="combo-name">A + D</div>
+      <div class="combo-row"><span>Acres</span><span>45 ✓</span></div>
+      <div class="combo-row"><span>Capital</span><span>110k ✓</span></div>
+      <div class="combo-profit">KES 135,000</div>
+    </div>
+    <div class="combo-card">
+      <div class="combo-name">B + C</div>
+      <div class="combo-row"><span>Acres</span><span>45 ✓</span></div>
+      <div class="combo-row"><span>Capital</span><span>110k ✓</span></div>
+      <div class="combo-profit">KES 140,000</div>
+    </div>
+    <div class="combo-card optimal">
+      <div class="combo-name">B + D ⭐ OPTIMAL</div>
+      <div class="combo-row"><span>Acres</span><span>40 ✓</span></div>
+      <div class="combo-row"><span>Capital</span><span>130k ✓</span></div>
+      <div class="combo-profit">KES 165,000</div>
+      <span class="combo-tag ok">MAXIMUM</span>
+    </div>
+    <div class="combo-card invalid">
+      <div class="combo-name">C + D</div>
+      <div class="combo-row"><span>Acres</span><span style="color:var(--coral)">55 ✗</span></div>
+      <div class="combo-row"><span>Capital</span><span>100k</span></div>
+      <div class="combo-profit">INFEASIBLE</div>
+      <span class="combo-tag no">EXCEEDS LAND</span>
+    </div>
+    <div class="combo-card invalid">
+      <div class="combo-name">A + B + C</div>
+      <div class="combo-row"><span>Acres</span><span style="color:var(--coral)">65 ✗</span></div>
+      <div class="combo-profit">INFEASIBLE</div>
+      <span class="combo-tag no">EXCEEDS LAND</span>
+    </div>
+    <div class="combo-card invalid">
+      <div class="combo-name">A + B + D</div>
+      <div class="combo-row"><span>Capital</span><span style="color:var(--coral)">180k ✗</span></div>
+      <div class="combo-profit">INFEASIBLE</div>
+      <span class="combo-tag no">EXCEEDS CAPITAL</span>
+    </div>
+  </div>
+
+  <div style="background:rgba(110,255,163,.07);border:1px solid rgba(110,255,163,.3);border-radius:10px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-top:8px;">
+    <div>
+      <div style="font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.12em;margin-bottom:6px">OPTIMAL PORTFOLIO</div>
+      <div style="font-family:var(--serif);font-size:20px;font-weight:700;color:#fff">Tomatoes (B) + Wheat (D)</div>
+      <div style="font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:4px">40 acres used · KES 130,000 capital deployed</div>
+    </div>
+    <div style="text-align:right">
+      <div style="font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.12em;margin-bottom:4px">MAX PROFIT</div>
+      <div style="font-family:var(--serif);font-size:40px;font-weight:700;color:var(--lime);letter-spacing:-.03em">165,000</div>
+      <div style="font-family:var(--mono);font-size:11px;color:var(--dim)">KES</div>
+    </div>
+  </div>
+
+  <!-- DP Algorithm -->
+  <div class="acc" id="acc-dp" style="margin-top:28px">
+    <div class="acc-head" onclick="tog('acc-dp')">
+      <div class="acc-ttl">
+        <span class="acc-ico" style="background:rgba(126,184,255,.12);color:var(--sky)">∂</span>
+        DP Recurrence Relation — How the Algorithm Thinks
+      </div>
+      <span class="acc-arr">▾</span>
+    </div>
+    <div class="acc-body">
+      <div class="acc-content">
+        <p style="color:var(--dim);margin-bottom:16px">We build a table <code style="color:var(--gold);background:var(--bg3);padding:2px 6px;border-radius:3px">dp[i][w]</code> = max profit using first <em>i</em> crops with weight (land) capacity <em>w</em>.</p>
+        <div class="eq-block">
+          <span class="lbl">DP Recurrence</span>
+          <span class="eq">dp[i][w] = dp[i-1][w]                    if wᵢ > w  (can't plant crop i)</span><br>
+          <span class="eq">dp[i][w] = max(dp[i-1][w],  pᵢ + dp[i-1][w - wᵢ])   otherwise</span><br><br>
+          <span class="sub">Base case: dp[0][w] = 0  for all w  (no crops → zero profit)</span>
+        </div>
+        <p style="color:var(--dim);margin-top:12px"><strong style="color:#fff">Why it's powerful:</strong> instead of checking 2ⁿ combinations (brute force: 16 for 4 crops, millions for 20+ crops), DP fills the table in O(n × W) — linear in number of crops × land units.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="acc" id="acc-kp-code">
+    <div class="acc-head" onclick="tog('acc-kp-code')">
+      <div class="acc-ttl">
+        <span class="acc-ico" style="background:rgba(110,255,163,.12);color:var(--lime)">{}</span>
+        JavaScript — 2-Constraint Knapsack Solver
+      </div>
+      <span class="acc-arr">▾</span>
+    </div>
+    <div class="acc-body">
+      <div class="acc-content" style="padding:0">
+        <div class="code-wrap" style="margin:0;border-radius:0">
+          <div class="code-bar">
+            <div class="code-dots"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div></div>
+            <span class="code-lang">JAVASCRIPT · KNAPSACK</span>
+            <button class="copy-btn" onclick="cp('kp-code',this)">COPY</button>
+          </div>
+<pre id="kp-code"><span class="cm">// Crops: [name, acres, capital, profit]</span>
+<span class="kw">const</span> <span class="var">crops</span> = [
+  [<span class="str">'Maize'</span>,    <span class="num">20</span>, <span class="num">50000</span>, <span class="num">60000</span>],
+  [<span class="str">'Tomatoes'</span>, <span class="num">15</span>, <span class="num">70000</span>, <span class="num">90000</span>],
+  [<span class="str">'Beans'</span>,    <span class="num">30</span>, <span class="num">40000</span>, <span class="num">50000</span>],
+  [<span class="str">'Wheat'</span>,    <span class="num">25</span>, <span class="num">60000</span>, <span class="num">75000</span>],
+];
+
+<span class="kw">const</span> <span class="var">maxAcres</span>   = <span class="num">50</span>;
+<span class="kw">const</span> <span class="var">maxCapital</span> = <span class="num">150000</span>;
+
+<span class="cm">// 3D DP: dp[i][a][c] = max profit using first i crops,
+//         a acres capacity, c capital capacity</span>
+<span class="kw">function</span> <span class="fn">knapsack</span>(<span class="var">crops</span>, <span class="var">maxA</span>, <span class="var">maxC</span>) {
+  <span class="kw">const</span> <span class="var">n</span> = <span class="var">crops</span>.<span class="var">length</span>;
+  <span class="cm">// Using simplified capital in thousands for table size</span>
+  <span class="kw">const</span> <span class="var">cScale</span> = <span class="num">10000</span>;
+  <span class="kw">const</span> <span class="var">mC</span> = <span class="var">maxC</span> / <span class="var">cScale</span>;
+
+  <span class="kw">let</span> <span class="var">dp</span> = <span class="fn">Array.from</span>({<span class="var">length</span>: <span class="var">maxA</span> + <span class="num">1</span>}, () =>
+    <span class="kw">new</span> <span class="fn">Array</span>(<span class="var">mC</span> + <span class="num">1</span>).<span class="fn">fill</span>(<span class="num">0</span>));
+
+  <span class="kw">for</span> (<span class="kw">const</span> [<span class="var">name</span>, <span class="var">acres</span>, <span class="var">cap</span>, <span class="var">profit</span>] <span class="kw">of</span> <span class="var">crops</span>) {
+    <span class="kw">const</span> <span class="var">c</span> = <span class="var">cap</span> / <span class="var">cScale</span>;
+    <span class="cm">// Traverse backwards to maintain 0/1 property</span>
+    <span class="kw">for</span> (<span class="kw">let</span> <span class="var">a</span> = <span class="var">maxA</span>; <span class="var">a</span> >= <span class="var">acres</span>; <span class="var">a</span>--) {
+      <span class="kw">for</span> (<span class="kw">let</span> <span class="var">k</span> = <span class="var">mC</span>; <span class="var">k</span> >= <span class="var">c</span>; <span class="var">k</span>--) {
+        <span class="var">dp</span>[<span class="var">a</span>][<span class="var">k</span>] = <span class="fn">Math.max</span>(
+          <span class="var">dp</span>[<span class="var">a</span>][<span class="var">k</span>],
+          <span class="var">profit</span> + <span class="var">dp</span>[<span class="var">a</span> - <span class="var">acres</span>][<span class="var">k</span> - <span class="var">c</span>]
+        );
+      }
+    }
+  }
+  <span class="kw">return</span> <span class="var">dp</span>[<span class="var">maxA</span>][<span class="var">mC</span>]; <span class="cm">// → 165,000</span>
+}
+
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="fn">knapsack</span>(<span class="var">crops</span>, <span class="num">50</span>, <span class="num">150000</span>));
+<span class="cm">// → 165000 ✅  (Tomatoes + Wheat)</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════ SLIDING WINDOW ═══════════════════════ -->
+<section id="sliding">
+  <div class="s-header">
+    <div class="s-eyebrow">LeetCode · Problem 2 of 2</div>
+    <h2 class="s-title">Sliding Window — <em>Crop Yield Trend Analysis</em></h2>
+    <p class="s-desc">A 3-season moving average smooths volatility and reveals whether yields are trending up or down — critical for investment timing and planting decisions.</p>
+  </div>
+
+  <div class="prob-meta">
+    <span class="tag tag-algo">Sliding Window</span>
+    <span class="tag tag-easy">Easy–Medium</span>
+    <span class="tag tag-algo">Time: O(n)</span>
+    <span class="tag tag-algo">Space: O(1)</span>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Input Data — Maize Yield (tonnes/acre) over 8 Seasons</div>
+    <div class="eq-block">
+      <span class="lbl">Raw Yield Series</span>
+      <span class="eq">yields = [3.2, 2.8, 4.1, 4.8, 3.6, 5.2, 4.9, 5.5]</span><br>
+      <span class="sub">Window size: k = 3 seasons</span>
+    </div>
+  </div>
+
+  <!-- Manual working -->
+  <h3 style="font-family:var(--serif);font-size:18px;color:#fff;margin:28px 0 16px;font-weight:600">Manual Step-by-Step Calculation</h3>
+
+  <div class="step-list">
+    <div class="step">
+      <div class="step-content">
+        <strong>Window 1 → Seasons 1–3</strong>
+        <span class="formula">MA₁ = (3.2 + 2.8 + 4.1) / 3 = 10.1 / 3</span>
+        <strong>Result: <span class="val">3.37 t/ac</span></strong>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-content">
+        <strong>Window 2 → Seasons 2–4</strong>
+        <span class="formula">MA₂ = (2.8 + 4.1 + 4.8) / 3 = 11.7 / 3</span>
+        <strong>Result: <span class="val">3.90 t/ac</span></strong> &nbsp; ↑ +0.53
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-content">
+        <strong>Window 3 → Seasons 3–5</strong>
+        <span class="formula">MA₃ = (4.1 + 4.8 + 3.6) / 3 = 12.5 / 3</span>
+        <strong>Result: <span class="val">4.17 t/ac</span></strong> &nbsp; ↑ +0.27
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-content">
+        <strong>Window 4 → Seasons 4–6</strong>
+        <span class="formula">MA₄ = (4.8 + 3.6 + 5.2) / 3 = 13.6 / 3</span>
+        <strong>Result: <span class="val">4.53 t/ac</span></strong> &nbsp; ↑ +0.36
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-content">
+        <strong>Window 5 → Seasons 5–7</strong>
+        <span class="formula">MA₅ = (3.6 + 5.2 + 4.9) / 3 = 13.7 / 3</span>
+        <strong>Result: <span class="val">4.57 t/ac</span></strong> &nbsp; ↑ +0.04
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-content">
+        <strong>Window 6 → Seasons 6–8</strong>
+        <span class="formula">MA₆ = (5.2 + 4.9 + 5.5) / 3 = 15.6 / 3</span>
+        <strong>Result: <span class="val">5.20 t/ac</span></strong> &nbsp; ↑ +0.63 ← Peak
+      </div>
+    </div>
+  </div>
+
+  <!-- Yield Chart -->
+  <div class="yield-chart">
+    <div class="chart-title">Maize Yield vs 3-Season Moving Average · 8 Seasons</div>
+    <div class="yield-track" id="yieldChart"></div>
+    <div style="margin-top:16px;display:flex;gap:24px;font-family:var(--mono);font-size:11px;color:var(--dim)">
+      <span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:3px;background:rgba(110,255,163,.6);display:inline-block;border-radius:2px"></span>Raw Yield</span>
+      <span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:3px;background:var(--gold);display:inline-block;border-radius:2px"></span>3-Season MA</span>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:4px">
+    <div style="flex:1;min-width:160px;background:rgba(110,255,163,.06);border:1px solid rgba(110,255,163,.2);border-radius:8px;padding:16px;text-align:center">
+      <div style="font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.1em;margin-bottom:6px">OVERALL TREND</div>
+      <div style="font-family:var(--serif);font-size:24px;font-weight:700;color:var(--lime)">+54.3%</div>
+      <div style="font-family:var(--mono);font-size:11px;color:var(--dim)">MA improvement</div>
+    </div>
+    <div style="flex:1;min-width:160px;background:rgba(126,184,255,.06);border:1px solid rgba(126,184,255,.2);border-radius:8px;padding:16px;text-align:center">
+      <div style="font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.1em;margin-bottom:6px">GREEN SOLE SIGNAL</div>
+      <div style="font-family:var(--serif);font-size:24px;font-weight:700;color:var(--sky)">EXPAND</div>
+      <div style="font-family:var(--mono);font-size:11px;color:var(--dim)">Uptrend confirmed</div>
+    </div>
+    <div style="flex:1;min-width:160px;background:rgba(255,192,67,.06);border:1px solid rgba(255,192,67,.2);border-radius:8px;padding:16px;text-align:center">
+      <div style="font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.1em;margin-bottom:6px">PEAK MA</div>
+      <div style="font-family:var(--serif);font-size:24px;font-weight:700;color:var(--gold)">5.20</div>
+      <div style="font-family:var(--mono);font-size:11px;color:var(--dim)">t/ac · Window 6</div>
+    </div>
+  </div>
+
+  <div class="acc" id="acc-sw-code" style="margin-top:24px">
+    <div class="acc-head" onclick="tog('acc-sw-code')">
+      <div class="acc-ttl">
+        <span class="acc-ico" style="background:rgba(110,255,163,.12);color:var(--lime)">{}</span>
+        JavaScript — Sliding Window Moving Average
+      </div>
+      <span class="acc-arr">▾</span>
+    </div>
+    <div class="acc-body">
+      <div class="acc-content" style="padding:0">
+        <div class="code-wrap" style="margin:0;border-radius:0">
+          <div class="code-bar">
+            <div class="code-dots"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div></div>
+            <span class="code-lang">JAVASCRIPT · SLIDING WINDOW</span>
+            <button class="copy-btn" onclick="cp('sw-code',this)">COPY</button>
+          </div>
+<pre id="sw-code"><span class="cm">// O(n) sliding window — no nested loops needed</span>
+<span class="kw">function</span> <span class="fn">movingAverage</span>(<span class="var">yields</span>, <span class="var">k</span>) {
+  <span class="kw">if</span> (<span class="var">yields</span>.<span class="var">length</span> < <span class="var">k</span>) <span class="kw">return</span> [];
+
+  <span class="kw">const</span> <span class="var">result</span> = [];
+  <span class="kw">let</span> <span class="var">windowSum</span> = <span class="num">0</span>;
+
+  <span class="cm">// Prime the first window</span>
+  <span class="kw">for</span> (<span class="kw">let</span> <span class="var">i</span> = <span class="num">0</span>; <span class="var">i</span> < <span class="var">k</span>; <span class="var">i</span>++) <span class="var">windowSum</span> += <span class="var">yields</span>[<span class="var">i</span>];
+  <span class="var">result</span>.<span class="fn">push</span>(+(<span class="var">windowSum</span> / <span class="var">k</span>).<span class="fn">toFixed</span>(<span class="num">2</span>));
+
+  <span class="cm">// Slide: add next, drop first — O(1) per step</span>
+  <span class="kw">for</span> (<span class="kw">let</span> <span class="var">i</span> = <span class="var">k</span>; <span class="var">i</span> < <span class="var">yields</span>.<span class="var">length</span>; <span class="var">i</span>++) {
+    <span class="var">windowSum</span> += <span class="var">yields</span>[<span class="var">i</span>] - <span class="var">yields</span>[<span class="var">i</span> - <span class="var">k</span>];
+    <span class="var">result</span>.<span class="fn">push</span>(+(<span class="var">windowSum</span> / <span class="var">k</span>).<span class="fn">toFixed</span>(<span class="num">2</span>));
+  }
+  <span class="kw">return</span> <span class="var">result</span>;
+}
+
+<span class="kw">const</span> <span class="var">yields</span> = [<span class="num">3.2</span>,<span class="num">2.8</span>,<span class="num">4.1</span>,<span class="num">4.8</span>,<span class="num">3.6</span>,<span class="num">5.2</span>,<span class="num">4.9</span>,<span class="num">5.5</span>];
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="fn">movingAverage</span>(<span class="var">yields</span>, <span class="num">3</span>));
+<span class="cm">// → [3.37, 3.90, 4.17, 4.53, 4.57, 5.20] ✅</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════ BREAK-EVEN ═══════════════════════ -->
+<section id="breakeven">
+  <div class="s-header">
+    <div class="s-eyebrow">CFA · Financial Analysis 1 of 3</div>
+    <h2 class="s-title">Break-even Analysis — <em>Minimum Viable Harvest</em></h2>
+    <p class="s-desc">At what output volume does Green Sole's farmer cover all costs? Break-even analysis is the first gate every viable farm must pass — it answers the question before a seed is planted.</p>
+  </div>
+
+  <div class="prob-meta">
+    <span class="tag tag-cfa">CFA Level I</span>
+    <span class="tag tag-easy">Financial Analysis</span>
+  </div>
+
+  <!-- Setup -->
+  <div class="card">
+    <div class="card-label">Cost Structure — Tomato Farm (Optimal Crop from Knapsack)</div>
+    <table class="data-table">
+      <thead><tr><th>Item</th><th>Type</th><th>Amount (KES)</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>Land Lease + Equipment</td><td class="dim">Fixed</td><td class="gold">120,000</td><td class="dim">Per season</td></tr>
+        <tr><td>Labour (fixed portion)</td><td class="dim">Fixed</td><td class="gold">60,000</td><td class="dim">Per season</td></tr>
+        <tr><td><strong>Total Fixed Costs (FC)</strong></td><td></td><td class="acc">180,000</td><td></td></tr>
+        <tr><td>Seeds, fertiliser, water</td><td class="dim">Variable</td><td class="sky">15 / unit</td><td class="dim">Per kg tomato</td></tr>
+        <tr><td>Selling Price</td><td class="dim">Revenue</td><td class="lime">45 / unit</td><td class="dim">Per kg tomato</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Formula + Working -->
+  <h3 style="font-family:var(--serif);font-size:18px;color:#fff;margin:28px 0 16px;font-weight:600">Step-by-Step Mathematical Working</h3>
+
+  <div class="step-list">
+    <div class="step">
+      <div class="step-content">
+        <strong>Contribution Margin per Unit</strong>
+        <span class="formula">CM = Selling Price − Variable Cost per Unit</span>
+        <span class="formula">CM = KES 45 − KES 15 = <span style="color:var(--lime)">KES 30</span></span>
+        Each kg sold contributes KES 30 toward covering fixed costs.
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-content">
+        <strong>Break-even Quantity (Q*)</strong>
+        <span class="formula">Q* = FC / CM = 180,000 / 30</span>
+        <span class="formula">Q* = <span style="color:var(--lime)">6,000 kg</span></span>
+        The farm must harvest and sell at least 6,000 kg to avoid a loss.
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-content">
+        <strong>Break-even Revenue (R*)</strong>
+        <span class="formula">R* = Q* × Selling Price = 6,000 × 45</span>
+        <span class="formula">R* = <span style="color:var(--lime)">KES 270,000</span></span>
+        Total revenue at which the farm exactly breaks even.
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-content">
+        <strong>Margin of Safety (if producing 8,000 kg)</strong>
+        <span class="formula">MoS = (Actual Output − Q*) / Actual Output × 100</span>
+        <span class="formula">MoS = (8,000 − 6,000) / 8,000 × 100 = <span style="color:var(--lime)">25%</span></span>
+        A 25% buffer — production can drop 25% before the farm loses money.
+      </div>
+    </div>
+  </div>
+
+  <div class="eq-block">
+    <span class="lbl">Summary of Formulae</span>
+    <span class="eq">CM  = P − VC  =  45 − 15  =  30  KES/unit</span><br>
+    <span class="eq">Q*  = FC / CM  =  180,000 / 30  =  6,000 units</span><br>
+    <span class="eq">R*  = Q* × P   =  6,000 × 45   =  270,000 KES</span><br>
+    <span class="eq">MoS = (Q_actual − Q*) / Q_actual × 100</span><br>
+    <span class="result">→  At 8,000 kg output:  MoS = 25%  ✓</span>
+  </div>
+
+  <!-- Visual zones -->
+  <div class="be-meter">
+    <div style="font-family:var(--serif);font-weight:600;font-size:15px;color:#fff;margin-bottom:4px">Output Volume Zones</div>
+    <div style="font-family:var(--mono);font-size:11px;color:var(--dim);margin-bottom:14px">Relative sizes illustrate the loss vs profit regions around Q* = 6,000 kg</div>
+    <div class="be-zones">
+      <div class="be-zone-loss">← LOSS ZONE (Below 6,000 kg)</div>
+      <div class="be-zone-break"></div>
+      <div class="be-zone-profit">PROFIT ZONE (Above 6,000 kg) →</div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--dim)">
+      <span>0 kg</span><span style="color:var(--gold)">Q* = 6,000 kg</span><span>8,000 kg</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════ WACC ═══════════════════════ -->
+<section id="wacc">
+  <div class="s-header">
+    <div class="s-eyebrow">CFA · Financial Analysis 2 of 3</div>
+    <h2 class="s-title">WACC — <em>Weighted Average Cost of Capital</em></h2>
+    <p class="s-desc">WACC is the minimum return a farm investment must generate to satisfy both its equity investors and debt holders. It is the true hurdle rate — and the heart of CFA capital budgeting.</p>
+  </div>
+
+  <div class="prob-meta">
+    <span class="tag tag-cfa">CFA Level I–II</span>
+    <span class="tag tag-med">Capital Budgeting</span>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Capital Structure — Green Sole Farm Investment</div>
+    <table class="data-table">
+      <thead><tr><th>Source</th><th>Amount (KES)</th><th>Weight</th><th>Cost</th></tr></thead>
+      <tbody>
+        <tr><td>Equity (shareholders)</td><td>300,000</td><td class="gold">60% (Wₑ)</td><td class="sky">Kₑ = 18%</td></tr>
+        <tr><td>Debt (bank loan)</td><td>200,000</td><td class="gold">40% (Wd)</td><td class="sky">Kd = 12%</td></tr>
+        <tr class="hl"><td><strong>Total Capital (V)</strong></td><td><strong>500,000</strong></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CAPM -->
+  <h3 style="font-family:var(--serif);font-size:18px;color:#fff;margin:28px 0 16px;font-weight:600">Step 1 — Cost of Equity via CAPM</h3>
+
+  <div class="step-list">
+    <div class="step">
+      <div class="step-content">
+        <strong>CAPM Formula</strong>
+        <span class="formula">Kₑ = Rƒ + β × (Rₘ − Rƒ)  =  Rƒ + β × ERP</span>
+        Where Rƒ = risk-free rate, β = beta (systematic risk), ERP = equity risk premium.
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-content">
+        <strong>Input Values</strong>
+        <span class="formula">Rƒ = 8%  (Kenya Gov't Treasury Bill rate)</span>
+        <span class="formula">β  = 1.25  (Agricultural sector — above market average of 1.0)</span>
+        <span class="formula">ERP = 8%  (Market return − risk-free rate)</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-content">
+        <strong>Cost of Equity Result</strong>
+        <span class="formula">Kₑ = 8% + 1.25 × 8% = 8% + 10% = <span style="color:var(--lime)">18%</span></span>
+        A β of 1.25 means agriculture moves 25% more than the market — commanding extra return.
+      </div>
+    </div>
+  </div>
+
+  <!-- After-tax cost of debt -->
+  <h3 style="font-family:var(--serif);font-size:18px;color:#fff;margin:28px 0 16px;font-weight:600">Step 2 — After-Tax Cost of Debt</h3>
+
+  <div class="step-list">
+    <div class="step">
+      <div class="step-content">
+        <strong>Tax Shield — Why debt is cheaper than it looks</strong>
+        <span class="formula">After-tax Kd = Kd × (1 − T)</span>
+        Interest payments are tax-deductible, reducing the effective cost of debt.
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-content">
+        <strong>Calculation</strong>
+        <span class="formula">After-tax Kd = 12% × (1 − 0.30) = 12% × 0.70</span>
+        <span class="formula">After-tax Kd = <span style="color:var(--lime)">8.4%</span></span>
+        Tax rate T = 30% (Kenya corporate tax rate).
+      </div>
+    </div>
+  </div>
+
+  <!-- WACC formula -->
+  <h3 style="font-family:var(--serif);font-size:18px;color:#fff;margin:28px 0 16px;font-weight:600">Step 3 — WACC Calculation</h3>
+
+  <div class="eq-block">
+    <span class="lbl">WACC Formula</span>
+    <span class="eq">WACC = Wₑ × Kₑ  +  Wd × Kd × (1 − T)</span><br><br>
+    <span class="eq">WACC = 0.60 × 18%  +  0.40 × 12% × (1 − 0.30)</span><br>
+    <span class="eq">WACC = 0.60 × 18%  +  0.40 × 8.4%</span><br>
+    <span class="eq">WACC = 10.80%      +  3.36%</span><br>
+    <span class="result">WACC = 14.16%</span>
+  </div>
+
+  <!-- WACC Visual -->
+  <div class="wacc-visual">
+    <div class="donut-wrap">
+      <svg viewBox="0 0 100 100">
+        <!-- Equity slice (60%) -->
+        <circle cx="50" cy="50" r="38" fill="none" stroke="var(--sky)" stroke-width="12"
+          stroke-dasharray="143.2 94.9" stroke-dashoffset="23.9" transform="rotate(-90 50 50)"/>
+        <!-- Debt slice (40%) -->
+        <circle cx="50" cy="50" r="38" fill="none" stroke="var(--gold)" stroke-width="12"
+          stroke-dasharray="95.5 142.6" stroke-dashoffset="-119.3" transform="rotate(-90 50 50)"/>
+      </svg>
+      <div class="donut-center">
+        <div class="donut-val">14.16%</div>
+        <div class="donut-lbl">WACC</div>
+      </div>
+    </div>
+    <div class="wacc-breakdown">
+      <div class="wacc-row">
+        <span class="wlbl">Equity weight (Wₑ)</span><span class="wval" style="color:var(--sky)">60%</span>
+      </div>
+      <div class="wacc-row">
+        <span class="wlbl">Cost of Equity (Kₑ) via CAPM</span><span class="wval" style="color:var(--sky)">18.0%</span>
+      </div>
+      <div class="wacc-row">
+        <span class="wlbl">Equity contribution to WACC</span><span class="wval" style="color:var(--sky)">10.80%</span>
+      </div>
+      <div class="wacc-row">
+        <span class="wlbl">Debt weight (Wd)</span><span class="wval" style="color:var(--gold)">40%</span>
+      </div>
+      <div class="wacc-row">
+        <span class="wlbl">After-tax Cost of Debt</span><span class="wval" style="color:var(--gold)">8.40%</span>
+      </div>
+      <div class="wacc-row">
+        <span class="wlbl">Debt contribution to WACC</span><span class="wval" style="color:var(--gold)">3.36%</span>
+      </div>
+      <div class="wacc-row wacc-total">
+        <span class="wlbl" style="color:var(--text)"><strong>WACC (Hurdle Rate)</strong></span>
+        <span class="wval" style="color:var(--lime);font-size:18px">14.16%</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════ PAYBACK & PI ═══════════════════════ -->
+<section id="payback">
+  <div class="s-header">
+    <div class="s-eyebrow">CFA · Financial Analysis 3 of 3</div>
+    <h2 class="s-title">Payback Period <em>&amp;</em> Profitability Index</h2>
+    <p class="s-desc">Two complementary metrics: Payback tells you <em>when</em> you recover your investment. The Profitability Index tells you <em>how much value</em> each shilling deployed generates.</p>
+  </div>
+
+  <div class="prob-meta">
+    <span class="tag tag-cfa">CFA Level I</span>
+    <span class="tag tag-med">Capital Budgeting</span>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Cash Flow Series (same as Edition I — carries forward)</div>
+    <div class="eq-block">
+      <span class="lbl">Inputs</span>
+      <span class="eq">CF = [−500,000;  120,000;  150,000;  180,000;  220,000;  260,705]</span><br>
+      <span class="sub">Year 0 = Initial investment  |  Years 1–5 = Farm operating cash flows</span>
+    </div>
+  </div>
+
+  <!-- Payback Timeline -->
+  <h3 style="font-family:var(--serif);font-size:18px;color:#fff;margin:28px 0 20px;font-weight:600">Payback Period — Cumulative Cash Flow Timeline</h3>
+
+  <div class="payback-timeline" id="pbTimeline">
+    <div class="pb-track"><div class="pb-fill" id="pbFill" style="height:0%"></div></div>
+
+    <div class="pb-year">
+      <div class="pb-dot" style="background:var(--coral);border-color:var(--coral);top:14px"></div>
+      <div class="pb-content">
+        <span class="pb-yr">Year 0</span>
+        <span class="pb-cf" style="color:var(--coral)">CF: −500,000</span>
+        <span class="pb-cum" style="color:var(--coral)">Cumulative: −500,000</span>
+      </div>
+    </div>
+    <div class="pb-year">
+      <div class="pb-dot" style="background:var(--coral);border-color:var(--coral);top:14px"></div>
+      <div class="pb-content">
+        <span class="pb-yr">Year 1</span>
+        <span class="pb-cf">CF: +120,000</span>
+        <span class="pb-cum" style="color:var(--coral)">Cumulative: −380,000</span>
+      </div>
+    </div>
+    <div class="pb-year">
+      <div class="pb-dot" style="background:var(--coral);border-color:var(--coral);top:14px"></div>
+      <div class="pb-content">
+        <span class="pb-yr">Year 2</span>
+        <span class="pb-cf">CF: +150,000</span>
+        <span class="pb-cum" style="color:var(--coral)">Cumulative: −230,000</span>
+      </div>
+    </div>
+    <div class="pb-year">
+      <div class="pb-dot" style="background:var(--gold);border-color:var(--gold);top:14px"></div>
+      <div class="pb-content" style="border-color:rgba(255,192,67,.3)">
+        <span class="pb-yr">Year 3</span>
+        <span class="pb-cf">CF: +180,000</span>
+        <span class="pb-cum" style="color:var(--gold)">Cumulative: −50,000 ← Almost there</span>
+      </div>
+    </div>
+    <div class="pb-year">
+      <div class="pb-dot" style="background:var(--lime);border-color:var(--lime);top:14px"></div>
+      <div class="pb-content" style="border-color:rgba(110,255,163,.3)">
+        <span class="pb-yr">Year 4</span>
+        <span class="pb-cf">CF: +220,000</span>
+        <span class="pb-cum" style="color:var(--lime)">Cumulative: +170,000 ← Recovered ✓</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="step-list">
+    <div class="step">
+      <div class="step-content">
+        <strong>Exact Payback Period</strong>
+        <span class="formula">Remaining balance after Year 3 = KES 50,000</span>
+        <span class="formula">Year 4 cash flow = KES 220,000</span>
+        <span class="formula">Payback = 3 + (50,000 / 220,000) = 3 + 0.227 = <span style="color:var(--lime)">3.23 years</span></span>
+        Investment is recovered in approximately <strong>3 years and 2.7 months.</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="eq-block">
+    <span class="lbl">Payback Period Formula</span>
+    <span class="eq">Payback = Last year with negative balance + (|Remaining balance| / Next year CF)</span><br>
+    <span class="eq">Payback = 3 + (50,000 / 220,000)</span><br>
+    <span class="result">Payback = 3.23 years  ≈  3 years, 2.7 months  ✓</span>
+  </div>
+
+  <!-- PI -->
+  <h3 style="font-family:var(--serif);font-size:18px;color:#fff;margin:36px 0 16px;font-weight:600">Profitability Index (PI)</h3>
+
+  <div class="step-list">
+    <div class="step">
+      <div class="step-content">
+        <strong>PI Formula</strong>
+        <span class="formula">PI = PV of Future Cash Flows / |Initial Investment|</span>
+        <span class="formula">PI = (NPV + Initial Investment) / Initial Investment</span>
+        PI > 1 means the project creates more value than it costs.
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-content">
+        <strong>Sum of Present Values (discounted @ 15%)</strong>
+        <span class="formula">PV = 104,347.83 + 113,422.82 + 118,324.00 + 125,786.57 + 129,617.34</span>
+        <span class="formula">PV = <span style="color:var(--lime)">KES 591,498.56</span></span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-content">
+        <strong>Profitability Index Result</strong>
+        <span class="formula">PI = 591,498.56 / 500,000</span>
+        <span class="formula">PI = <span style="color:var(--lime)">1.183</span></span>
+        Every KES 1 invested generates KES <strong>1.183</strong> in present value — an 18.3% value premium.
+      </div>
+    </div>
+  </div>
+
+  <div class="pi-gauge">
+    <div class="pi-number">1.183</div>
+    <div class="pi-info">
+      <div style="font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.12em;margin-bottom:12px">INTERPRETATION GUIDE</div>
+      <div class="pi-rule">
+        <span style="color:var(--coral)">PI &lt; 1</span>
+        <span style="color:var(--dim);font-size:12px">Destroys value → REJECT</span>
+      </div>
+      <div class="pi-rule">
+        <span style="color:var(--gold)">PI = 1.000</span>
+        <span style="color:var(--dim);font-size:12px">Exactly breaks even → Indifferent</span>
+      </div>
+      <div class="pi-rule">
+        <span style="color:var(--lime)">PI = 1.183 ✓</span>
+        <span style="color:var(--lime);font-size:12px">Creates value → ACCEPT</span>
+      </div>
+      <div class="pi-rule">
+        <span style="color:var(--sky)">PI &gt;&gt; 1</span>
+        <span style="color:var(--dim);font-size:12px">Exceptional returns → Priority project</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════ CALCULATOR ═══════════════════════ -->
+<section id="calc">
+  <div class="s-header">
+    <div class="s-eyebrow">Interactive Tool</div>
+    <h2 class="s-title">Live Break-even <em>&amp;</em> WACC Calculator</h2>
+    <p class="s-desc">Adjust any parameter to see how the financial picture changes in real time. Built for every farmer — from small-scale to enterprise.</p>
+  </div>
+
+  <div class="calc-wrap">
+    <div class="card-label" style="margin-bottom:20px">INPUT YOUR FARM PARAMETERS</div>
+    <div class="calc-grid">
+      <div class="field"><label>Fixed Costs (KES)</label><input type="number" id="fc" value="180000"></div>
+      <div class="field"><label>Variable Cost / Unit (KES)</label><input type="number" id="vc" value="15"></div>
+      <div class="field"><label>Selling Price / Unit (KES)</label><input type="number" id="sp" value="45"></div>
+      <div class="field"><label>Actual Output (units)</label><input type="number" id="ao" value="8000"></div>
+      <div class="field"><label>Equity Weight (%)</label><input type="number" id="we" value="60" step="5"></div>
+      <div class="field"><label>Cost of Equity (%)</label><input type="number" id="ke" value="18" step="0.5"></div>
+      <div class="field"><label>Cost of Debt (%)</label><input type="number" id="kd" value="12" step="0.5"></div>
+      <div class="field"><label>Tax Rate (%)</label><input type="number" id="tr" value="30" step="5"></div>
+    </div>
+    <button class="calc-btn" onclick="runCalc()">CALCULATE ALL METRICS</button>
+    <div class="calc-result" id="cr">
+      <div class="cr-row"><span class="cr-lbl">CONTRIBUTION MARGIN</span><span id="r-cm" class="cr-big" style="color:var(--sky)">—</span></div>
+      <div class="cr-row"><span class="cr-lbl">BREAK-EVEN QUANTITY (Q*)</span><span id="r-bq" class="cr-big" style="color:var(--gold)">—</span></div>
+      <div class="cr-row"><span class="cr-lbl">BREAK-EVEN REVENUE (R*)</span><span id="r-br" class="cr-big" style="color:var(--gold)">—</span></div>
+      <div class="cr-row"><span class="cr-lbl">MARGIN OF SAFETY</span><span id="r-ms" class="cr-big" style="color:var(--lime)">—</span></div>
+      <div class="cr-row"><span class="cr-lbl">WACC (HURDLE RATE)</span><span id="r-wacc" class="cr-big" style="color:var(--sky)">—</span></div>
+      <div class="cr-row"><span class="cr-lbl">STATUS</span><span id="r-status" class="cr-big" style="font-size:15px">—</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════ QUIZ ═══════════════════════ -->
+<section id="quiz">
+  <div class="s-header">
+    <div class="s-eyebrow">Revision · 8 Questions</div>
+    <h2 class="s-title">Test Your Understanding</h2>
+    <p class="s-desc">Questions span both LeetCode and CFA topics covered today. Some require mental calculation — show your working, then check.</p>
+  </div>
+
+  <div class="quiz-set">
+
+    <!-- Q1 -->
+    <div class="q-card">
+      <div class="q-head">
+        <div class="q-num">QUESTION 01 · KNAPSACK · EASY</div>
+        <div class="q-text">Which crop combination was identified as optimal given 50 acres and KES 150,000 capital?</div>
+      </div>
+      <div class="q-opts">
+        <div class="q-opt" onclick="ans(this,'w','q1f','A only (Maize) yields just KES 60,000 — far from the maximum. Always enumerate combinations.')"><div class="opt-k">A</div> Maize only</div>
+        <div class="q-opt" onclick="ans(this,'w','q1f','A + B uses 35 acres and KES 120,000 → KES 150,000 profit. Close, but not the maximum.')"><div class="opt-k">B</div> Maize + Tomatoes (A + B)</div>
+        <div class="q-opt" onclick="ans(this,'c','q1f','Correct! Tomatoes (B) + Wheat (D) = 40 acres, KES 130,000 capital → KES 165,000 profit. This is the maximum feasible combination.')"><div class="opt-k">C</div> Tomatoes + Wheat (B + D)</div>
+        <div class="q-opt" onclick="ans(this,'w','q1f','C + D = 55 acres which exceeds the 50-acre land constraint. This is infeasible.')"><div class="opt-k">D</div> Beans + Wheat (C + D)</div>
+      </div>
+      <div class="q-fb" id="q1f"></div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-card">
+      <div class="q-head">
+        <div class="q-num">QUESTION 02 · KNAPSACK · MEDIUM</div>
+        <div class="q-text">Why must a 0/1 Knapsack DP table be traversed backwards (right to left) when solving it in-place?</div>
+      </div>
+      <div class="q-opts">
+        <div class="q-opt" onclick="ans(this,'w','q2f','Speed is not the reason — the direction does not change the asymptotic time complexity.')"><div class="opt-k">A</div> To improve time complexity</div>
+        <div class="q-opt" onclick="ans(this,'c','q2f','Correct! Backwards traversal ensures each item can only be used once. Forward traversal would allow an item to be counted multiple times — which is the Unbounded Knapsack problem, not 0/1.')"><div class="opt-k">B</div> To prevent an item from being selected more than once</div>
+        <div class="q-opt" onclick="ans(this,'w','q2f','Memory usage is the same either way — this is about correctness, not space.')"><div class="opt-k">C</div> To reduce space complexity</div>
+        <div class="q-opt" onclick="ans(this,'w','q2f','This has no basis in the algorithm — direction matters for the 0/1 constraint specifically.')"><div class="opt-k">D</div> To handle negative profits correctly</div>
+      </div>
+      <div class="q-fb" id="q2f"></div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-card">
+      <div class="q-head">
+        <div class="q-num">QUESTION 03 · SLIDING WINDOW · CALCULATE</div>
+        <div class="q-text">Given yields = [3.2, 2.8, 4.1, 4.8, 3.6, 5.2, 4.9, 5.5] and k = 3, what is the 3-season moving average for Window 4 (seasons 4–6)?</div>
+        <div class="q-formula">MA = (y₄ + y₅ + y₆) / k = (4.8 + 3.6 + 5.2) / 3</div>
+      </div>
+      <div class="q-opts">
+        <div class="q-opt" onclick="ans(this,'w','q3f','3.90 is Window 2 (seasons 2–4). Check which window you are computing.')"><div class="opt-k">A</div> 3.90 t/ac</div>
+        <div class="q-opt" onclick="ans(this,'w','q3f','4.17 is Window 3 (seasons 3–5), not Window 4.')"><div class="opt-k">B</div> 4.17 t/ac</div>
+        <div class="q-opt" onclick="ans(this,'c','q3f','Correct! (4.8 + 3.6 + 5.2) / 3 = 13.6 / 3 = 4.53 t/ac. Window 4 covers seasons 4, 5 and 6.')"><div class="opt-k">C</div> 4.53 t/ac</div>
+        <div class="q-opt" onclick="ans(this,'w','q3f','5.20 is Window 6 — the final and highest moving average.')"><div class="opt-k">D</div> 5.20 t/ac</div>
+      </div>
+      <div class="q-fb" id="q3f"></div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="q-card">
+      <div class="q-head">
+        <div class="q-num">QUESTION 04 · BREAK-EVEN · CALCULATE</div>
+        <div class="q-text">If the farmer's fixed costs rise to KES 210,000 (all else equal), what is the new break-even quantity?</div>
+        <div class="q-formula">Q* = FC / CM  =  FC / (P − VC)  =  FC / 30</div>
+      </div>
+      <div class="q-opts">
+        <div class="q-opt" onclick="ans(this,'w','q4f','6,000 units was the break-even at FC = 180,000. Higher fixed costs push Q* up.')"><div class="opt-k">A</div> 6,000 units</div>
+        <div class="q-opt" onclick="ans(this,'c','q4f','Correct! Q* = 210,000 / 30 = 7,000 units. The contribution margin is unchanged at KES 30/unit, so higher FC linearly increases break-even quantity.')"><div class="opt-k">B</div> 7,000 units</div>
+        <div class="q-opt" onclick="ans(this,'w','q4f','210,000 / 30 = 7,000, not 7,500. Double-check your arithmetic.')"><div class="opt-k">C</div> 7,500 units</div>
+        <div class="q-opt" onclick="ans(this,'w','q4f','That would imply a CM of KES 26.25, which is incorrect — CM stays at KES 30.')"><div class="opt-k">D</div> 8,000 units</div>
+      </div>
+      <div class="q-fb" id="q4f"></div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="q-card">
+      <div class="q-head">
+        <div class="q-num">QUESTION 05 · CAPM · INTERPRET</div>
+        <div class="q-text">In the CAPM formula Kₑ = Rƒ + β × ERP, what does a beta (β) of 1.25 tell us about the agricultural investment?</div>
+      </div>
+      <div class="q-opts">
+        <div class="q-opt" onclick="ans(this,'w','q5f','β < 1 indicates lower-than-market risk. β = 1.25 signals MORE volatility than the market.')"><div class="opt-k">A</div> The investment is less risky than the market</div>
+        <div class="q-opt" onclick="ans(this,'w','q5f','β = 1.0 means the investment moves exactly with the market. 1.25 ≠ 1.0.')"><div class="opt-k">B</div> The investment moves exactly with the market</div>
+        <div class="q-opt" onclick="ans(this,'c','q5f','Correct! β = 1.25 means for every 1% market move, this agricultural investment tends to move 1.25% — 25% more volatile than the market, justifying a higher required return.')"><div class="opt-k">C</div> The investment is 25% more volatile than the market, requiring higher return</div>
+        <div class="q-opt" onclick="ans(this,'w','q5f','Negative beta would mean the investment moves inversely to the market (e.g. gold hedges). 1.25 is positive.')"><div class="opt-k">D</div> The investment moves inversely to the market</div>
+      </div>
+      <div class="q-fb" id="q5f"></div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="q-card">
+      <div class="q-head">
+        <div class="q-num">QUESTION 06 · WACC · CALCULATE</div>
+        <div class="q-text">A new farm project is 70% equity (Kₑ = 20%) and 30% debt (Kd = 10%, T = 25%). What is the WACC?</div>
+        <div class="q-formula">WACC = Wₑ × Kₑ + Wd × Kd × (1 − T)</div>
+      </div>
+      <div class="q-opts">
+        <div class="q-opt" onclick="ans(this,'w','q6f','This ignores the tax shield on debt. You must apply (1 − T) to the debt cost.')"><div class="opt-k">A</div> 17.0%</div>
+        <div class="q-opt" onclick="ans(this,'c','q6f','Correct! WACC = 0.70 × 20% + 0.30 × 10% × 0.75 = 14.0% + 2.25% = 16.25%')"><div class="opt-k">B</div> 16.25%</div>
+        <div class="q-opt" onclick="ans(this,'w','q6f','Check your weights and apply the tax shield. 0.70×20% = 14%, 0.30×10%×0.75 = 2.25% → 16.25%')"><div class="opt-k">C</div> 15.5%</div>
+        <div class="q-opt" onclick="ans(this,'w','q6f','This is simply the average of 20% and 10% — it ignores both the weights and the tax shield.')"><div class="opt-k">D</div> 15.0%</div>
+      </div>
+      <div class="q-fb" id="q6f"></div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="q-card">
+      <div class="q-head">
+        <div class="q-num">QUESTION 07 · PAYBACK PERIOD · ANALYSE</div>
+        <div class="q-text">The payback period is calculated as 3.23 years. What is the key limitation of this metric that a CFA analyst must flag?</div>
+      </div>
+      <div class="q-opts">
+        <div class="q-opt" onclick="ans(this,'w','q7f','Payback is actually easy to calculate — that is one of its strengths, not a weakness.')"><div class="opt-k">A</div> It is too difficult to calculate</div>
+        <div class="q-opt" onclick="ans(this,'c','q7f','Correct! Traditional payback ignores the time value of money — KES 220,000 in Year 4 is treated the same as KES 220,000 today. Discounted Payback Period corrects this by using PV of cash flows.')"><div class="opt-k">B</div> It ignores the time value of money</div>
+        <div class="q-opt" onclick="ans(this,'w','q7f','Payback Period does NOT assess total profitability — it only asks "when do I get my money back?" It ignores all cash flows after payback.')"><div class="opt-k">C</div> It overestimates total profitability</div>
+        <div class="q-opt" onclick="ans(this,'w','q7f','The payback formula is straightforward and has no issues with multiple solutions, unlike IRR.')"><div class="opt-k">D</div> It can have multiple solutions</div>
+      </div>
+      <div class="q-fb" id="q7f"></div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="q-card">
+      <div class="q-head">
+        <div class="q-num">QUESTION 08 · PROFITABILITY INDEX · APPLY</div>
+        <div class="q-text">Two mutually exclusive projects: Project A has PI = 1.35, Project B has PI = 1.18 but NPV = KES 400,000 vs Project A's NPV = KES 80,000. Which should a rational investor choose?</div>
+      </div>
+      <div class="q-opts">
+        <div class="q-opt" onclick="ans(this,'w','q8f','PI is useful for ranking when capital is limited, but with mutually exclusive projects, NPV is the primary rule.')"><div class="opt-k">A</div> Project A — because PI is higher</div>
+        <div class="q-opt" onclick="ans(this,'c','q8f','Correct! For mutually exclusive projects, NPV is the definitive decision rule. Project B adds KES 400,000 of absolute value vs KES 80,000. PI is useful for capital rationing (ranking independent projects) but NPV wins head-to-head.')"><div class="opt-k">B</div> Project B — because NPV is far higher</div>
+        <div class="q-opt" onclick="ans(this,'w','q8f','PI and NPV will not always agree — that is precisely what this question illustrates. When they conflict, NPV prevails.')"><div class="opt-k">C</div> Either — PI and NPV always agree</div>
+        <div class="q-opt" onclick="ans(this,'w','q8f','Both metrics are valid tools; neither is "wrong". The question is which one takes priority for mutually exclusive decisions.')"><div class="opt-k">D</div> Neither — both metrics are flawed</div>
+      </div>
+      <div class="q-fb" id="q8f"></div>
+    </div>
+
+  </div><!-- /quiz-set -->
+
+  <div class="score-panel" id="scorePanel">
+    <div class="score-big" id="scoreVal">—/8</div>
+    <div class="score-msg" id="scoreMsg"></div>
+    <button class="btn-ghost" style="margin-top:20px" onclick="resetQuiz()">RETRY QUIZ</button>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════ GITHUB CTA ═══════════════════════ -->
+<section>
+  <div class="github-cta">
+    <h3>Push to GitHub — Keep Learning Everywhere</h3>
+    <p>Add this file to your Green Sole repo and enable GitHub Pages to access it on any device — your iPad, phone, or a friend's laptop.</p>
+    <div class="cmd-block">git add green_sole_platform.html</div>
+    <div class="cmd-block">git commit -m "Add Green Sole Platform Edition II"</div>
+    <div class="cmd-block">git push origin main</div>
+    <div style="margin-top:24px;font-family:var(--mono);font-size:12px;color:var(--dim)">Then visit: <span style="color:var(--lime)">https://YOUR_USERNAME.github.io/green-sole-case-study/</span></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+<footer>
+  <div class="f-brand">🌱 Green Sole</div>
+  <div class="f-tag">AFRICA'S PREMIER DIGITAL FARMING INTELLIGENCE PLATFORM</div>
+  <div style="margin-top:20px;display:flex;justify-content:center;gap:32px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:var(--faint)">
+    <span>LeetCode: Knapsack · Sliding Window</span>
+    <span>CFA: Break-even · WACC · Payback · PI</span>
+    <span>Edition II · Study Guide</span>
+  </div>
+  <div class="f-author">Designed &amp; Built by Carl Maingi &nbsp;·&nbsp; Green Sole Agricultural Intelligence</div>
+</footer>
+
+<!-- ═══════════════════════ SCRIPTS ═══════════════════════ -->
+<script>
+// ── PROGRESS ──
+window.addEventListener('scroll', () => {
+  const el = document.documentElement;
+  document.getElementById('prog').style.width =
+    (el.scrollTop / (el.scrollHeight - el.clientHeight) * 100) + '%';
+});
+
+// ── SCROLLSPY ──
+const SECS = ['hero','serve','knapsack','sliding','breakeven','wacc','payback','quiz'];
+const dots = document.querySelectorAll('.spy-dot');
+dots.forEach((d,i) => d.addEventListener('click', () =>
+  document.getElementById(SECS[i])?.scrollIntoView({behavior:'smooth'})
+));
+
+window.addEventListener('scroll', () => {
+  let cur = 0;
+  SECS.forEach((id,i) => {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top < window.innerHeight * 0.5) cur = i;
+  });
+  dots.forEach((d,i) => d.classList.toggle('on', i === cur));
+});
+
+// ── ACCORDION ──
+function tog(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+// ── YIELD CHART ──
+const yields = [3.2, 2.8, 4.1, 4.8, 3.6, 5.2, 4.9, 5.5];
+const mas    = [null, null, 3.37, 3.90, 4.17, 4.53, 4.57, 5.20];
+const maxY   = Math.max(...yields);
+const chart  = document.getElementById('yieldChart');
+
+// Build a canvas-based SVG overlay line for MA
+let chartHTML = '';
+yields.forEach((y, i) => {
+  const pct = (y / maxY) * 100;
+  const delay = i * 0.1;
+  chartHTML += `
+    <div class="yield-bar-wrap">
+      <div style="font-family:var(--mono);font-size:10px;font-weight:600;color:var(--lime);text-align:center">${y}</div>
+      <div class="yield-bar-space">
+        <div class="yield-bar" style="height:${pct}%;background:rgba(110,255,163,0.55);animation-delay:${delay}s">
+          <div class="yb-tip">S${i+1}: ${y} t/ac${mas[i] ? ' | MA: '+mas[i] : ''}</div>
+        </div>
+      </div>
+      <div style="font-family:var(--mono);font-size:9px;color:var(--dim);text-align:center">S${i+1}</div>
+    </div>`;
+});
+chart.innerHTML = chartHTML;
+
+// MA line overlay using SVG
+setTimeout(() => {
+  const rect = chart.getBoundingClientRect();
+  const bars = chart.querySelectorAll('.yield-bar-wrap');
+  const svgEl = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svgEl.classList.add('ma-line');
+  svgEl.setAttribute('viewBox',`0 0 ${rect.width} 180`);
+  svgEl.setAttribute('preserveAspectRatio','none');
+
+  let pts = [];
+  bars.forEach((b, i) => {
+    if (mas[i] === null) return;
+    const br = b.getBoundingClientRect();
+    const cr = chart.getBoundingClientRect();
+    const x = br.left - cr.left + br.width/2;
+    const y = (1 - mas[i]/maxY) * 180;
+    pts.push(`${x},${y}`);
+  });
+
+  if (pts.length > 1) {
+    const pl = document.createElementNS('http://www.w3.org/2000/svg','polyline');
+    pl.setAttribute('points', pts.join(' '));
+    pl.setAttribute('fill','none');
+    pl.setAttribute('stroke','var(--gold)');
+    pl.setAttribute('stroke-width','2');
+    pl.setAttribute('stroke-dasharray','5 3');
+    pl.setAttribute('opacity','.8');
+    svgEl.appendChild(pl);
+
+    // Dots
+    pts.forEach(p => {
+      const [x,y] = p.split(',');
+      const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      c.setAttribute('cx',x); c.setAttribute('cy',y);
+      c.setAttribute('r','4'); c.setAttribute('fill','var(--gold)');
+      svgEl.appendChild(c);
+    });
+    chart.style.position = 'relative';
+    svgEl.style.position = 'absolute';
+    svgEl.style.inset = '0';
+    svgEl.style.pointerEvents = 'none';
+    chart.appendChild(svgEl);
+  }
+}, 800);
+
+// ── PAYBACK TIMELINE ANIMATION ──
+const pbObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      setTimeout(() => {
+        document.getElementById('pbFill').style.height = '70%';
+      }, 300);
+    }
+  });
+},{threshold: 0.2});
+
+const pbt = document.getElementById('pbTimeline');
+if(pbt) pbObs.observe(pbt);
+
+// ── COPY CODE ──
+function cp(id, btn) {
+  navigator.clipboard.writeText(document.getElementById(id).innerText).then(() => {
+    btn.textContent = 'COPIED!';
+    btn.style.color = 'var(--lime)';
+    setTimeout(() => { btn.textContent = 'COPY'; btn.style.color = ''; }, 2000);
+  });
+}
+
+// ── CALCULATOR ──
+function runCalc() {
+  const fc = +document.getElementById('fc').value || 180000;
+  const vc = +document.getElementById('vc').value || 15;
+  const sp = +document.getElementById('sp').value || 45;
+  const ao = +document.getElementById('ao').value || 8000;
+  const we = (+document.getElementById('we').value || 60) / 100;
+  const ke = (+document.getElementById('ke').value || 18) / 100;
+  const kd = (+document.getElementById('kd').value || 12) / 100;
+  const tr = (+document.getElementById('tr').value || 30) / 100;
+
+  const wd = 1 - we;
+  const cm = sp - vc;
+  const bq = cm > 0 ? (fc / cm) : Infinity;
+  const br = bq * sp;
+  const ms = ao > bq ? ((ao - bq) / ao * 100) : 0;
+  const wacc = (we * ke + wd * kd * (1 - tr)) * 100;
+
+  document.getElementById('r-cm').textContent   = `KES ${cm.toLocaleString()} / unit`;
+  document.getElementById('r-bq').textContent   = `${Math.ceil(bq).toLocaleString()} units`;
+  document.getElementById('r-br').textContent   = `KES ${Math.ceil(br).toLocaleString()}`;
+  document.getElementById('r-ms').textContent   = `${ms.toFixed(1)}%`;
+  document.getElementById('r-wacc').textContent = `${wacc.toFixed(2)}%`;
+
+  const status = document.getElementById('r-status');
+  if (cm <= 0) {
+    status.textContent = '⛔ Selling price must exceed variable cost';
+    status.style.color = 'var(--coral)';
+  } else if (ao >= bq) {
+    status.textContent = `✅ Profitable — ${ms.toFixed(1)}% margin of safety`;
+    status.style.color = 'var(--lime)';
+  } else {
+    status.textContent = `⚠️ Below break-even by ${Math.ceil(bq - ao).toLocaleString()} units`;
+    status.style.color = 'var(--gold)';
+  }
+
+  document.getElementById('cr').classList.add('show');
+}
+
+// ── QUIZ ──
+let answered = 0;
+let correct  = 0;
+const totalQ = 8;
+
+function ans(el, result, fbId, msg) {
+  const opts = el.closest('.q-opts');
+  if (opts.querySelector('.correct,.wrong')) return;
+  el.classList.add(result === 'c' ? 'correct' : 'wrong');
+  const fb = document.getElementById(fbId);
+  fb.textContent = (result === 'c' ? '✓ ' : '✗ ') + msg;
+  fb.className = `q-fb show ${result === 'c' ? 'right' : 'wrong'}`;
+  answered++;
+  if (result === 'c') correct++;
+  if (answered === totalQ) showScore();
+}
+
+function showScore() {
+  const panel = document.getElementById('scorePanel');
+  const val   = document.getElementById('scoreVal');
+  const msg   = document.getElementById('scoreMsg');
+  val.textContent = `${correct} / ${totalQ}`;
+  val.style.color = correct >= 6 ? 'var(--lime)' : correct >= 4 ? 'var(--gold)' : 'var(--coral)';
+  const messages = {
+    8: "Perfect score. Green Sole would hire you. 🌱",
+    7: "Excellent — strong grasp of both algo and CFA theory.",
+    6: "Good work. Revisit the topics you missed.",
+    5: "Solid foundation. Review WACC and Knapsack DP.",
+    4: "Keep going — the concepts click with repetition.",
+    3: "Work through the step-by-step workings again.",
+    2: "Start from Break-even and build upward.",
+    1: "Re-read from the beginning — you've got this.",
+    0: "Every expert started here. Start with Sliding Window."
+  };
+  msg.textContent = messages[correct] || "Revision complete.";
+  panel.classList.add('show');
+  panel.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+function resetQuiz() {
+  answered = 0; correct = 0;
+  document.querySelectorAll('.q-opt').forEach(o => o.classList.remove('correct','wrong'));
+  document.querySelectorAll('.q-fb').forEach(f => f.classList.remove('show'));
+  document.getElementById('scorePanel').classList.remove('show');
+}
+</script>
+</body>
+</html>
